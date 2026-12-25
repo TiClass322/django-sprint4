@@ -26,7 +26,7 @@ def get_posts(
     if annotate_comments:
         queryset = queryset.annotate(
             comment_count=Count('comments'),
-        ).order_by('-pub_date')
+        ).order_by(*Post._meta.ordering)
     return queryset
 
 
